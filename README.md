@@ -4,11 +4,13 @@
 
 **英雄联盟国服海克斯大乱斗助手**
 
+[![构建与测试](https://github.com/viper0233/Prism-ARAM/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/viper0233/Prism-ARAM/actions/workflows/check.yml)
+
 在三选一界面按一下 <kbd>F8</kbd>，并排看持有胜率、已有强化的联动和核心出装。
 
-[**下载 Windows x64 免安装版**](./downloads/Prism-Windows-x64-0.2.zip?raw=true)　·　[使用指南](./docs/guide.md)　·　[更新记录](./CHANGELOG.md)　·　[问题反馈](https://github.com/viper0233/Prism-ARAM/issues/new/choose)
+[**下载 Windows x64 免安装版**](https://github.com/viper0233/Prism-ARAM/releases/download/v0.2.0/Prism-Windows-x64-0.2.zip)　·　[独立 HTML 版](https://github.com/viper0233/Prism-ARAM/releases/download/v0.2.0/Prism-0.2.html)　·　[使用指南](./docs/guide.md)　·　[更新记录](./CHANGELOG.md)　·　[问题反馈](https://github.com/viper0233/Prism-ARAM/issues/new/choose)
 
-Windows 11 x64　 /　 简体中文　 /　 v0.2.0 测试版
+Windows 11 x64　 /　 简体中文　 /　 [v0.2.0 测试版](https://github.com/viper0233/Prism-ARAM/releases/tag/v0.2.0)
 
 </div>
 
@@ -18,7 +20,7 @@ Windows 11 x64　 /　 简体中文　 /　 v0.2.0 测试版
 
 ## 第一次使用
 
-1. [下载安装包](./downloads/Prism-Windows-x64-0.2.zip?raw=true)，解压整个文件夹，双击 `Prism.exe`。电脑上需有 Edge 或 Chrome。可以用 [SHA-256](./downloads/SHA256SUMS) 核对文件。
+1. [下载安装包](https://github.com/viper0233/Prism-ARAM/releases/download/v0.2.0/Prism-Windows-x64-0.2.zip)，解压整个文件夹，双击 `Prism.exe`。电脑上需有 Edge 或 Chrome。可以用 [SHA-256](https://github.com/viper0233/Prism-ARAM/releases/download/v0.2.0/SHA256SUMS.txt) 核对文件。
 2. 按 <kbd>H</kbd> 选择本局英雄。已经拿过强化时，点「添加已选强化」补上。
 3. 游戏使用无边框或窗口模式。等三张卡出现后按 <kbd>F8</kbd>，按屏幕的左、中、右顺序看结果。识别有误就点卡名纠正。
 4. 自己在游戏里选好后，在助手中点「记为已选」。下一轮推荐就会考虑这张强化。
