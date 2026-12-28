@@ -1,0 +1,30 @@
+name: 故障反馈
+description: 识别、推荐、出装、更新或启动异常
+title: "[反馈] "
+body:
+  - type: markdown
+    attributes:
+      value: 请勿粘贴账号凭据或含随机路径的本机地址。附图前请遮挡聊天区与玩家信息。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题类型
+      options:
+        - 热键或识别
+        - 强化推荐与出装
+        - 数据更新
+        - 启动或其他
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 软件版本、系统和显示设置
+      placeholder: v0.2.0，Windows 11，2560×1600，无边框，缩放 125%
+  - type: textarea
+    id: actual
+    attributes:
+      label: 怎样复现？实际和预期结果分别是什么？
+      description: 涉及推荐时请附上游戏版本、数据序号、英雄、已有强化、候选和排序模式。
+    validations:
+      required: true

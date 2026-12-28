@@ -1,0 +1,25 @@
+# Local builds and caches
+/Prism.exe
+/Prism.html
+/dist/
+/build/
+/live.json
+/daily.json
+*.tmp
+*.log
+*.o
+*.obj
+*.pdb
+*.pyc
+__pycache__/
+.venv/
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.pem
+*.key
+/screenshots/

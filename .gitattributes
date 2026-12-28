@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.zip binary
+*.cmd -text whitespace=cr-at-eol
+docs/使用说明.txt -text whitespace=cr-at-eol
+src/data.js -diff linguist-generated=true
+src/features.js -diff linguist-generated=true
+docs/assets/*.svg linguist-generated=true
