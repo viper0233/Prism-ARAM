@@ -1,0 +1,62 @@
+name: Publish v0.3.0 prerelease
+on:
+  push:
+    branches: [main]
+    paths: ['docs/releases/v0.3.0.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: prism-release-v0.3.0
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Run tests, package and verify assets
+        run: |
+          set -eu
+          python3 scripts/check.py
+          python3 scripts/package.py
+          cp docs/releases/v0.3.0.md dist/release-notes.md
+          cd dist
+          sha256sum -c SHA256SUMS.txt
+          unzip -p Prism-Windows-x64-0.3.zip Prism-0.3/Prism.html | cmp - Prism-0.3.html
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: prism-0.3
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: prism-0.3
+      - name: Publish the tested commit without replacing existing tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -eu
+          sha256sum -c SHA256SUMS.txt
+          old=$(gh api "repos/$GH_REPO/git/matching-refs/tags/v0.3.0" --jq '.[] | select(.ref == "refs/tags/v0.3.0") | .object.sha')
+          if [ -n "$old" ]; then
+            echo "Tag v0.3.0 already exists at $old. Skipping."
+            exit 0
+          fi
+          gh release create v0.3.0 --prerelease --target "$GITHUB_SHA" \
+            --title "棱镜 Prism ARAM v0.3.0 · 自动识别英雄与推荐分级（Windows 测试版）" \
+            --notes-file release-notes.md Prism-Windows-x64-0.3.zip Prism-0.3.html SHA256SUMS.txt
