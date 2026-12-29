@@ -13,6 +13,23 @@ vm.runInNewContext(all+'\n('+test.toString()+')()',ctx);
 function test(){
  let pairs=0,valid=0,buildCount=0,missing=0;
  assert.equal(heroIDs.length,173);assert.equal(augIDs.length,240);
+ for(const id of heroIDs){
+   assert.equal(liveHeroId({championName:H[id][0]}),id);
+   assert.equal(liveHeroId({rawChampionName:'game_character_displayname_'+H[id][2]}),id);
+ }
+ assert.equal(liveHeroId({championName:'阿卡丽',rawChampionName:'game_character_displayname_Jinx'}),0);
+ assert.equal(liveHeroId({championName:'Wukong'}),62);
+ assert.equal(liveHeroId({championName:'Zz-unknown'}),0);
+ assert.equal(liveHeroId(null),0);
+ for(const [score,g] of [[4,'S'],[3.99,'A'],[1.5,'A'],[1.49,'B'],[-1.5,'B'],[-1.501,'C']]){
+   assert.equal(grade({eligible:true,score}),g);
+   assert.equal(grade({eligible:true,score},true),'');
+ }
+ assert.equal(grade(assess(84,1045)),'');
+ assert.equal(grade(assess(84,1344,[1004])),'');
+ assert.equal(grade(assess(84,1027,[1019])),'S');
+ assert.equal(grade(assess(84,1027,[1019],'stats')),'B');
+ assert.equal(grade(assess(84,1344)),'A');
  assert($('main').innerHTML.includes('最终形态'));assert($('context').innerHTML.includes('阿卡丽'));
  for(let h of heroIDs){
   assert(examples(h).length===3);
@@ -22,6 +39,7 @@ function test(){
   }
   for(let a of augIDs){
     const r=assess(h,a);if(r.eligible)valid++;if(!r.n)missing++;
+    assert.equal(!!grade(r),r.eligible);
     assert(Number.isFinite(r.score)&&r.n>=0&&tags[a]?.length);
     if(r.n<3000)assert(!r.eligible);
     const p=plan(h,[a]);

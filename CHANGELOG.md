@@ -1,5 +1,14 @@
 # 更新记录
 
+## v0.3.0 · 2026-12-29
+
+[Windows 测试版](https://github.com/viper0233/Prism-ARAM/releases/download/v0.3.0/Prism-Windows-x64-0.3.zip) · [独立 HTML](https://github.com/viper0233/Prism-ARAM/releases/download/v0.3.0/Prism-0.3.html) · [SHA-256](https://github.com/viper0233/Prism-ARAM/releases/download/v0.3.0/SHA256SUMS.txt) · [发布说明](./docs/releases/v0.3.0.md)
+
+- 桌面版按识别热键时默认尝试识别本局英雄，也可单点「识别英雄」。只在触发时访问 Riot 本机对局接口，可在设置中关闭自动识别。按 `H` 手选后锁定本局，点「新一局」解锁。独立 HTML 仍需手选。
+- 按当前模式原有排序分显示 S、A、B、C 四档，保留持有胜率与样本。小样本、待核对、已选重复和综合模式下的强冲突项不评级。首选仍按本轮候选相对排序。
+- 调整小字号和左右卡间距偏移时的标题识别。遇到容易混淆的相近标题，提示玩家先确认。
+- 补充本机英雄接口的离线测试，修正 Windows 构建和测试脚本的兼容性问题。
+
 ## v0.2.0 · 2026-12-28
 
 [下载 Windows x64 测试版](./downloads/Prism-Windows-x64-0.2.zip?raw=true) · [SHA-256](./downloads/SHA256SUMS)

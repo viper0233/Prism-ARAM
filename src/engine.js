@@ -138,6 +138,26 @@ function assess(h,a,owned=[],mode='mix'){
   return {a,h,n,w,raw,base,delta:n?100*(raw-base):null,edges,bonus,blocked,score,smoothed,reliable,eligible:reliable&&(!blocked||mode==='stats')};
 }
 function bestOf(list){return list.filter(o=>o?.eligible).sort((a,b)=>b.score-a.score||b.n-a.n)[0]}
+// A grade describes this card on the current scoring scale. It neither changes
+// the measured rate nor forces a winner among the three cards.
+const grades={S:'优先',A:'推荐',B:'可选',C:'慎选'};
+function grade(r,uncertain=false){
+  if(!r?.eligible||uncertain||!Number.isFinite(r.score))return '';
+  return r.score>=4?'S':r.score>=1.5?'A':r.score>=-1.5?'B':'C';
+}
+function liveHeroId(payload){
+  // Match only exact, unique names. Fuzzy search is for the manual picker.
+  if(!payload||typeof payload!=='object')return 0;
+  const clean=x=>typeof x==='string'&&x.length<=120?x.toLowerCase().replace(/^game_character_displayname_/,'').replace(/[’' .·&-]/g,''):'';
+  const raw=clean(payload.rawChampionName),local=clean(payload.championName);
+  const aliases={wukong:'monkeyking',renataglasc:'renata',nunuandwillump:'nunu',nunuwillump:'nunu',jarvan4:'jarvaniv'};
+  const matches=[raw,local].filter(Boolean).map(name=>{
+    const key=Object.hasOwn(aliases,name)?aliases[name]:name;
+    return heroIDs.filter(h=>H[h].slice(0,3).some(n=>clean(n)===key));
+  });
+  const unique=new Set(matches.flat());
+  return unique.size===1?[...unique][0]:0;
+}
 const need={1152:[3084],1156:[3089,3157],1318:[3157],1319:[3068],1320:[6676],1336:[3031],1361:[3068,6664],1379:[124011],2140:[3074],2141:[3074,3748,6698],2143:[6610],2157:[6333],3150:[4646]};
 // Prefer an existing three-item route before adapting for explicit item requirements.
 const traits={

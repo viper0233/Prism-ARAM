@@ -112,7 +112,8 @@ static void paint(P handle){
   int x=col*j+1,w=col-2,hot=((D)j+1==result.best),color=hot?0x84edca:0xc8baff;
   rect(dc,x,0,w,oh,hot?0x14312e:0x191b2a);
   rect(dc,x,0,w,3,color);
-  label(dc,hot?L"首选":sides[j],x,3,w/5,unit*13/10,small,color,700);
+  S pick=result.s[2+j*3][0]=='C'?L"相对优":L"首选";
+  label(dc,hot?pick:sides[j],x,3,w/5,unit*13/10,small,color,700);
   label(dc,result.s[1+j*3],x+w/5,3,w*4/5-5,unit*13/10,small+3,0xffffff,650);
   label(dc,result.s[2+j*3],x+3,unit*13/10,w-6,unit,small+2,color,600);
   label(dc,result.s[3+j*3],x+5,unit*23/10,w-10,unit,small-1,0xe2e6f2,400);
@@ -214,6 +215,7 @@ static void response(U sock,const char *mime,const void *bytes,D n){
  sendAll(sock,header,(int)(p-header));sendAll(sock,bytes,n);
 }
 #include "storage.h"
+#include "hero.h"
 static int authorized(char *buf){
  if((!starts(buf,"GET /")&&!starts(buf,"PUT /"))||!starts(buf+5,token)||buf[37]!='/')return 0;
  int found=0,n=length(origin);
@@ -254,6 +256,7 @@ static void serve(U sock,char *buf){
   response(sock,"text/html; charset=utf-8",page_begin,(D)((U)page_end-(U)page_begin));return;
  }
  if(same(path,"storage/live")||same(path,"storage/daily")){serveLocal(sock,same(path,"storage/daily"));return;}
+ if(same(path,"hero")){serveHero(sock);return;}
  if(same(path,"wait")){
   lastSeen=GetTickCount64();
   AcquireSRWLockExclusive(&guard);

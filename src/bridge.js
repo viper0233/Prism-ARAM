@@ -3,14 +3,16 @@
 function dismissOverlay(){if(desktop)fetch('dismiss').catch(()=>{})}
 function notifyOverlay(){
  if(!desktop||!activeSeq)return;
+ if(heroStatus.busy)return;
  const {list,top}=result();
- const tab=[hname(),...list.flatMap((r,i)=>{
+ const tab=[needsHero()?'按 H 选英雄':hname(),...list.flatMap((r,i)=>{
+   if(needsHero())return [(r?A[r.a][0]:'未识别'),'请在助手中确认英雄',''];
    if(!r||state.readings[i]?.uncertain)return [(r?A[r.a][0]+' ?':'未识别'),'点此手动纠正',''];
-   const reason=r.n<3000?'样本不足':r.blocked&&state.mode==='mix'?'强冲突':r.bonus&&state.mode==='mix'?'联动 '+signed(r.bonus):signed(r.delta,1)+' 点';
+   const g=grade(r),reason=r.n<3000?'样本不足':r.blocked&&state.mode==='mix'?'强冲突':r.bonus&&state.mode==='mix'?'联动 '+signed(r.bonus):signed(r.smoothed,1)+' 分';
    let build=plan(state.h,[...state.owned,r.a]).route;
-   return [A[r.a][0],(r.n>=100?pct(r.raw)+'  ':'')+reason,build.map(x=>I[x]).join(' › ')||'本版暂无出装样本'];
+   return [A[r.a][0],(g?g+'级  ':'')+(r.n>=100?pct(r.raw)+'  ':'')+reason,build.map(x=>I[x]).join(' › ')||'本版暂无出装样本'];
  })];
- const q=[activeSeq,pending()?0:list.indexOf(top)+1,...tab.map(t=>encodeURIComponent(t))].join('/');
+ const q=[activeSeq,pending()||!list.every(Boolean)?0:list.indexOf(top)+1,...tab.map(t=>encodeURIComponent(t))].join('/');
  fetch('show/'+q+'/end',{cache:'no-store'}).catch(()=>{});
 }
 async function stream(){
@@ -32,7 +34,7 @@ async function stream(){
      const [action,seq,i]=new TextDecoder().decode(a).split(' ');
      if(action==='stop'){await new Promise(resolve=>setTimeout(resolve,800));continue}
      if(+seq===activeSeq&&+i>=0&&+i<=2){
-       if(action==='edit')changeSheet(+i);
+       if(action==='edit')needsHero()?heroSheet():changeSheet(+i);
        if(action==='take')act('take:'+i);
      }
    }
