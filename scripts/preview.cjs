@@ -4,8 +4,8 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
 const source=n=>fs.readFileSync(path.join(root,'src',n),'utf8');
 const api=vm.runInNewContext(['data.js','engine.js','icons.js'].map(source).join('\n')+
-  '\n;({DB,A,H,I,draw,examples,assess,bestOf,plan,baseWR,pct,integer,signed})');
-const {DB,A,H,I,draw,examples,assess,bestOf,plan,baseWR,pct,integer,signed}=api;
+  '\n;({DB,A,H,I,draw,examples,assess,bestOf,plan,baseWR,pct,integer,signed,grade,grades})');
+const {DB,A,H,I,draw,examples,assess,bestOf,plan,baseWR,pct,integer,signed,grade,grades}=api;
 const h=84,owned=[1019],cards=examples(h).map(a=>assess(h,a,owned)),best=bestOf(cards);
 const route=plan(h,[...owned,best.a]).route.map(i=>I[i]).join('   →   ');
 const bright='#f5f5ff',soft='#a8b2cd',mint='#79e6ca',purple='#ccbdff';
@@ -30,6 +30,7 @@ cards.forEach((r,j)=>{
  const emblem=draw(r.a,j,b).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
  svg+=panel(x,150,336,282,18,b?'url(#best)':'#1a1c2c',b?'#62dabb':'#34374d')+
    label(x+20,183,['左侧','中间','右侧'][j],16,soft)+
+   label(x+72,183,grade(r)+'  '+grades[grade(r)],16,grade(r)==='S'?'#ffda84':grade(r)==='A'?mint:purple,700)+
    (b?panel(x+257,164,61,28,8,'#23544c')+label(x+287,184,'首选',16,mint,700,'middle'):'')+
    '<g transform="translate('+c+' 221) scale(.92)">'+emblem+'</g>'+
    label(c,305,A[r.a][0],25,b?mint:bright,700,'middle')+

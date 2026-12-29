@@ -49,7 +49,9 @@ const Updates=(()=>{
  function adopt(d){
    const namesChanged=Object.keys(d.a).length!==augIDs.length||augIDs.some(a=>d.a[a]?.[0]!==A[a][0]);
    prior=DB;useData(d);
-   if(!H[state.h])state.h=H[84]?84:heroIDs[0];
+   if(!H[state.h]||prior.h[state.h]?.[0]!==H[state.h][0]){
+     resetHero();state.h=H[84]?84:heroIDs[0];
+   }
    state.recent=[...new Set([state.h,...state.recent.filter(k=>H[k])])].slice(0,6);
    if(state.source==='示例')state.slots=examples(state.h).map(a=>state.owned.includes(a)?null:a);
    state.previous=null;state.focus=-1;

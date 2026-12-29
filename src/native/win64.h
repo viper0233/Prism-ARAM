@@ -98,4 +98,14 @@ F(ws2_32,int,closesocket,(U));
 F(ws2_32,int,recv,(U,char*,int,int));
 F(ws2_32,int,send,(U,const char*,int,int));
 F(ws2_32,W,ntohs,(W));
+F(winhttp,P,WinHttpOpen,(S,D,S,S,D));
+F(winhttp,int,WinHttpSetTimeouts,(P,int,int,int,int));
+F(winhttp,P,WinHttpConnect,(P,S,W,D));
+F(winhttp,P,WinHttpOpenRequest,(P,S,S,S,S,S*,D));
+F(winhttp,int,WinHttpSetOption,(P,D,P,D));
+F(winhttp,int,WinHttpSendRequest,(P,S,D,P,D,D,U));
+F(winhttp,int,WinHttpReceiveResponse,(P,P));
+F(winhttp,int,WinHttpQueryHeaders,(P,D,S,P,D*,D*));
+F(winhttp,int,WinHttpReadData,(P,P,D,D*));
+F(winhttp,int,WinHttpCloseHandle,(P));
 #endif

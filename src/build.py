@@ -5,12 +5,15 @@ On Windows, use 64-bit MinGW-w64 and Python (gcc.exe and ld.exe in PATH).
 import subprocess as sp, re, sys, os, tempfile, runpy
 from pathlib import Path
 from collections import defaultdict
+from contextlib import ExitStack
 P=Path(__file__).resolve().parent
 R=P.parent
 runpy.run_path(str(P/'pack.py'))
 def run(*args):
     sp.run(list(map(str,args)),check=True)
-with tempfile.TemporaryDirectory() as tmp:
+with tempfile.TemporaryDirectory() as tmp, ExitStack() as cleanup:
+    # Windows cannot remove a directory while it is the process working directory.
+    cleanup.callback(os.chdir, Path.cwd())
     os.chdir(tmp)
     libs=defaultdict(list)
     for d,f in re.findall(r'^F\((\w+),[^,]+,(\w+),', (P/'native/win64.h').read_text(),re.M):
@@ -36,7 +39,8 @@ with tempfile.TemporaryDirectory() as tmp:
     run('ld','-mi386pep','--subsystem','windows:6.2','-e','prismMain','--dynamicbase','--nxcompat','--high-entropy-va','--no-insert-timestamp','--enable-reloc-section','-s','host.o','ui.o',*imports,'-o',out)
     data=out.read_bytes()
     assert data.startswith(b'MZ') and data.count(page)==1
-    pe=sp.check_output(['objdump','-p',out],text=True)
+    # Import names are ASCII. A path in the objdump header can use the local code page.
+    pe=sp.check_output(['objdump','-p',out.name],cwd=R)
     for d,funcs in libs.items():
-        assert d+'.dll' in pe and all(f in pe for f in funcs)
+        assert (d+'.dll').encode('ascii') in pe and all(f.encode('ascii') in pe for f in funcs)
     print('Desktop build:',out.name,len(data),'bytes,',sum(map(len,libs.values())),'imports')

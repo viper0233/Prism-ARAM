@@ -1,17 +1,18 @@
 name: 故障反馈
-description: 识别、推荐、出装、更新或启动异常
+description: 英雄识别、卡名识别、评级、出装、更新或启动异常
 title: "[反馈] "
 body:
   - type: markdown
     attributes:
-      value: 请勿粘贴账号凭据或含随机路径的本机地址。附图前请遮挡聊天区与玩家信息。
+      value: 请勿粘贴账号凭据、本机接口响应、对局名单或含随机路径的本机地址。附图前请遮挡聊天区与玩家信息。
   - type: dropdown
     id: area
     attributes:
       label: 问题类型
       options:
-        - 热键或识别
-        - 强化推荐与出装
+        - 本局英雄识别
+        - 快捷键、卡名识别或悬浮条
+        - 强化评级、首选或出装
         - 数据更新
         - 启动或其他
     validations:
@@ -20,11 +21,14 @@ body:
     id: environment
     attributes:
       label: 软件版本、系统和显示设置
-      placeholder: v0.2.0，Windows 11，2560×1600，无边框，缩放 125%
+      placeholder: v0.3.0 桌面版，Windows 11，2560×1600，无边框，系统缩放 125%，游戏界面缩放 100%
   - type: textarea
     id: actual
     attributes:
       label: 怎样复现？实际和预期结果分别是什么？
-      description: 涉及推荐时请附上游戏版本、数据序号、英雄、已有强化、候选和排序模式。
+      description: |
+        英雄识别问题请写明触发方式、当时的提示、实际英雄和识别结果，以及按 H 手选后是否正常。
+        卡名问题请说明左、中、右哪张有误，并附实际名称、识别结果和显示器数量。
+        评级或推荐问题请附上数据版本与序号、英雄、已有强化、三张候选和排序模式。
     validations:
       required: true
